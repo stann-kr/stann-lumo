@@ -71,6 +71,7 @@
 .plateHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 22px 20px 16px; }
 .plateHead a { font-size: .875rem; color: var(--v5-link); }
 .plateHead a:hover { text-decoration: underline; }
+.aboutText { max-width: 64ch; padding: 0 20px 22px; font-size: .9375rem; line-height: 1.65; color: var(--v5-muted); }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v5-key-gap); list-style: none; }
 .card { display: flex; flex-direction: column; height: 100%; background: var(--v5-plate-2); }
 .cardBody { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
@@ -143,6 +144,7 @@
   .next > .nextLine { display: block; grid-area: line; font-size: 12px; color: var(--v5-muted); }
   .next > .rowKey { margin-block: -12px; font-size: .8125rem; letter-spacing: normal; }
   .plateHead { gap: 10px; padding: 16px; }
+  .aboutText { padding: 0 16px 16px; }
   .plateHead a { font-size: .8125rem; }
   .display { font-size: 1.75rem; }
   .cardBody { gap: 0; padding: 10px 12px; }
