@@ -11,14 +11,14 @@ describe('structured data', () => {
   it('names the site for search results', () => {
     expect(websiteJsonLd()).toEqual({
       '@context': 'https://schema.org', '@type': 'WebSite', name: 'STANN LUMO',
-      alternateName: ['Stann Lumo', 'STANNLUMO'], url: 'https://lumo.stann.kr/',
+      alternateName: ['Stann Lumo', 'stann lumo', 'STANNLUMO', 'stannlumo', '스탠 루모'], url: 'https://lumo.stann.kr/',
     });
   });
 
   it('describes the artist with its public profiles', () => {
     expect(artistJsonLd()).toMatchObject({
       '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'STANN LUMO', url: 'https://lumo.stann.kr/',
-      image: 'https://lumo.stann.kr/og.jpg',
+      image: 'https://lumo.stann.kr/og.jpg', alternateName: ['Stann Lumo', 'stann lumo', 'STANNLUMO', 'stannlumo', '스탠 루모'],
     });
   });
 

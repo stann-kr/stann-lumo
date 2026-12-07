@@ -8,12 +8,16 @@ type JsonLd = Record<string, unknown>;
 
 const absolute = (path: string) => new URL(path, SITE_URL).toString();
 
+/** Spellings people search by: capitalised, all lower case, one word, and the Korean reading. */
+const ARTIST_ALIASES = ['Stann Lumo', 'stann lumo', 'STANNLUMO', 'stannlumo', '스탠 루모'];
+
 function artist(): JsonLd {
   return {
     '@type': 'MusicGroup',
     name: SITE_NAME,
     url: SITE_URL.toString(),
     genre: 'Techno',
+    alternateName: ARTIST_ALIASES,
     sameAs: [INSTAGRAM_URL, SOUNDCLOUD_URL],
   };
 }
@@ -24,7 +28,7 @@ export function websiteJsonLd(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    alternateName: ['Stann Lumo', 'STANNLUMO'],
+    alternateName: ARTIST_ALIASES,
     url: SITE_URL.toString(),
   };
 }
