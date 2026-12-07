@@ -28,12 +28,14 @@ const COPY = {
     datesAll: "전체 일정 · 지난 공연 →", noDates: "예정된 공연이 없습니다.", followDates: "다음 일정 소식 받기 ↗", past: "지난 공연",
     bookingLead: "클럽·페스티벌·브랜드 이벤트 섭외", inquiry: "문의 보내기 →", inquiryShort: "문의 →", photosAll: "사진 전체 →", viewImage: "이미지 보기",
     newTab: " (새 창)", mixesLabel: "믹스와 릴리스", recentMixes: "최근 믹스 목록",
+    about: "소개", aboutText: "스탠 루모(STANN LUMO)는 서울 기반의 테크노 DJ·프로듀서이며 Faust Seoul 레지던트입니다. 믹스와 릴리스, 공연 일정, 섭외 문의를 이곳에서 확인할 수 있습니다.",
   },
   en: {
     allMixes: "All mixes →", tracklistAll: "Tracklist · All mixes →", firstTrack: "First track", all: "All →",
     datesAll: "All dates · past shows →", noDates: "No upcoming dates.", followDates: "Get notified of new dates ↗", past: "Past",
     bookingLead: "Clubs, festivals and brand events", inquiry: "Send inquiry →", inquiryShort: "Inquiry →", photosAll: "All photos →", viewImage: "View image",
     newTab: " (opens in a new tab)", mixesLabel: "Mixes and releases", recentMixes: "Recent mixes",
+    about: "About", aboutText: "STANN LUMO (스탠 루모) is a techno DJ and producer from Seoul, resident at Faust Seoul. Mixes, releases, upcoming dates and booking are all here.",
   },
 } as const;
 
@@ -253,6 +255,11 @@ export default function HomePageClient({ artistInfo, previews }: HomePageClientP
           </div>
         </section>
       )}
+
+      <section className={styles.plate} aria-labelledby="home-about">
+        <div className={styles.plateHead}><h2 id="home-about" className={styles.display}>{copy.about}</h2></div>
+        <p className={styles.aboutText}>{copy.aboutText}</p>
+      </section>
     </div>
   );
 }
