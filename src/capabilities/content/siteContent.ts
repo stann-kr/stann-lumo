@@ -1,7 +1,7 @@
 import type { ArtistInfoItem, ContactItem, ContactPageMeta, LinkPageMeta, LinkPlatform } from './content';
 import type { EventsInfo } from '@/capabilities/events/events';
 import type { TerminalInfo } from '@/capabilities/terminal/terminalConfig';
-import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_NAME, SOUNDCLOUD_URL } from '@/constants/site';
+import { CONTACT_EMAIL, INSTAGRAM_URL, RESIDENT_ADVISOR_URL, SITE_NAME, SOUNDCLOUD_URL } from '@/constants/site';
 
 /**
  * Public artist, Contact and Link copy kept in code, like the press kit (the About page became /press-kit in 2026-11).
@@ -30,6 +30,7 @@ export const SITE_BOOKING_INFO: EventsInfo = {
 export const SITE_LINK_PLATFORMS: LinkPlatform[] = [
   { id: 'instagram', platform: 'Instagram', url: INSTAGRAM_URL, icon: 'ri-instagram-line', description: 'Stann Lumo Instagram' },
   { id: 'soundcloud', platform: 'SoundCloud', url: SOUNDCLOUD_URL, icon: 'ri-soundcloud-line', description: 'Platform description' },
+  { id: 'resident-advisor', platform: 'Resident Advisor', url: RESIDENT_ADVISOR_URL, icon: 'ri-calendar-event-line', description: 'Stann Lumo Resident Advisor' },
 ];
 
 export const SITE_TERMINAL_INFO: TerminalInfo = {

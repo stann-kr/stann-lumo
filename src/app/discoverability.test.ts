@@ -66,11 +66,12 @@ describe('sitemap.xml', () => {
     expect(dates['/music/track-1']).toEqual(new Date('2026-11-03T00:00:00Z'));
     expect(dates['/archive/photo-1']).toEqual(new Date('2025-01-02T03:04:05Z'));
     expect(dates['/events']).toEqual(new Date('2026-11-20T10:00:00Z'));
-    expect(dates['/']).toEqual(new Date('2026-11-20T10:00:00Z'));
+    // The home page carries code copy dated later than any row here, so the later date wins.
+    expect(dates['/']).toEqual(new Date('2026-12-13T00:00:00Z'));
     expect(dates['/contact']).toBeUndefined();
   });
 
-  it('still lists every page undated when the change ledger cannot be read', async () => {
+  it('still lists every page, dating only code-content pages, when the change ledger cannot be read', async () => {
     vi.mocked(getSitemapEventIds).mockResolvedValue(['ra-2']);
     vi.mocked(getSitemapArchiveIds).mockResolvedValue([]);
     vi.mocked(getSitemapContentUpdates).mockRejectedValue(new Error('no such table: content_updates'));
@@ -78,7 +79,9 @@ describe('sitemap.xml', () => {
     const entries = await sitemap();
 
     expect(entries.map(({ url }) => url)).toContain('https://lumo.stann.kr/events/ra-2');
-    expect(entries.every(({ lastModified }) => lastModified === undefined)).toBe(true);
+    const dated = entries.filter(({ lastModified }) => lastModified !== undefined).map(({ url }) => url.replace('https://lumo.stann.kr', ''));
+    // Only the pages whose copy is code keep a date; every D1-backed page is undated.
+    expect(dated).toEqual(['/', '/link', '/press-kit']);
   });
 
   it('keeps the archive pages when only the event read fails', async () => {

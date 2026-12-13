@@ -15,3 +15,4 @@ export const HUB_URL = process.env.NEXT_PUBLIC_HUB_URL || 'https://stann.kr';
 export const CONTACT_EMAIL = 'stannlumo@stann.kr';
 export const INSTAGRAM_URL = 'https://www.instagram.com/stannlumo/';
 export const SOUNDCLOUD_URL = 'https://soundcloud.com/stannlumo';
+export const RESIDENT_ADVISOR_URL = 'https://ra.co/dj/stannlumo';
