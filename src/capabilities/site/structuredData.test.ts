@@ -10,15 +10,18 @@ const event: Performance = {
 describe('structured data', () => {
   it('names the site for search results', () => {
     expect(websiteJsonLd()).toEqual({
-      '@context': 'https://schema.org', '@type': 'WebSite', name: 'STANN LUMO',
+      '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://lumo.stann.kr/#website', name: 'STANN LUMO',
       alternateName: ['Stann Lumo', 'stann lumo', 'STANNLUMO', 'stannlumo', '스탠 루모'], url: 'https://lumo.stann.kr/',
+      about: { '@id': 'https://lumo.stann.kr/#artist' },
     });
   });
 
   it('describes the artist with its public profiles', () => {
     expect(artistJsonLd()).toMatchObject({
       '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'STANN LUMO', url: 'https://lumo.stann.kr/',
+      '@id': 'https://lumo.stann.kr/#artist',
       image: 'https://lumo.stann.kr/og.jpg', alternateName: ['Stann Lumo', 'stann lumo', 'STANNLUMO', 'stannlumo', '스탠 루모'],
+      sameAs: ['https://www.instagram.com/stannlumo/', 'https://soundcloud.com/stannlumo', 'https://ra.co/dj/stannlumo'],
     });
   });
 
@@ -27,7 +30,7 @@ describe('structured data', () => {
       '@type': 'MusicEvent', name: 'TERMINAL [03]', url: 'https://lumo.stann.kr/events/ra-1', startDate: '2026-11-28',
       eventStatus: 'https://schema.org/EventScheduled',
       location: { '@type': 'Place', name: 'Faust', address: { addressLocality: 'Seoul', addressCountry: 'South Korea' } },
-      performer: { '@type': 'MusicGroup', name: 'STANN LUMO' },
+      performer: { '@type': 'MusicGroup', '@id': 'https://lumo.stann.kr/#artist', name: 'STANN LUMO' },
       image: 'https://lumo.stann.kr/api/media/p?v=2',
       offers: { url: 'https://ra.co/events/1' },
     });

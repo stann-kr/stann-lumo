@@ -1,6 +1,6 @@
 import type { Performance } from '@/capabilities/events/events';
 import { performanceDate, performanceLocation } from '@/capabilities/events/events';
-import { INSTAGRAM_URL, SITE_NAME, SOUNDCLOUD_URL } from '@/constants/site';
+import { INSTAGRAM_URL, RESIDENT_ADVISOR_URL, SITE_NAME, SOUNDCLOUD_URL } from '@/constants/site';
 import { SITE_URL } from '@/capabilities/site/publicMetadata';
 
 /** schema.org JSON-LD for search engines: the artist on the home page, and each event on its detail page. */
@@ -11,14 +11,19 @@ const absolute = (path: string) => new URL(path, SITE_URL).toString();
 /** Spellings people search by: capitalised, all lower case, one word, and the Korean reading. */
 const ARTIST_ALIASES = ['Stann Lumo', 'stann lumo', 'STANNLUMO', 'stannlumo', '스탠 루모'];
 
+/** One id for the artist, so the site, the home page and every event point at the same entity. */
+const ARTIST_ID = absolute('/#artist');
+const WEBSITE_ID = absolute('/#website');
+
 function artist(): JsonLd {
   return {
     '@type': 'MusicGroup',
+    '@id': ARTIST_ID,
     name: SITE_NAME,
     url: SITE_URL.toString(),
     genre: 'Techno',
     alternateName: ARTIST_ALIASES,
-    sameAs: [INSTAGRAM_URL, SOUNDCLOUD_URL],
+    sameAs: [INSTAGRAM_URL, SOUNDCLOUD_URL, RESIDENT_ADVISOR_URL],
   };
 }
 
@@ -27,9 +32,11 @@ export function websiteJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: SITE_NAME,
     alternateName: ARTIST_ALIASES,
     url: SITE_URL.toString(),
+    about: { '@id': ARTIST_ID },
   };
 }
 

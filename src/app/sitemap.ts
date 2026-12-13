@@ -8,6 +8,16 @@ export const dynamic = 'force-dynamic';
 
 const PUBLIC_PAGES = ['/', '/music', '/events', '/archive', '/contact', '/link', '/press-kit'];
 
+/**
+ * Pages whose copy or structured data lives in code (siteContent.ts, pressKit.ts, structuredData.ts, the home intro),
+ * dated by their last such change. The change ledger only sees D1 rows, so bump these when that code changes.
+ */
+const CODE_CONTENT_UPDATED: Record<string, string> = {
+  '/': '2026-12-13T00:00:00Z',
+  '/link': '2026-12-13T00:00:00Z',
+  '/press-kit': '2026-12-13T00:00:00Z',
+};
+
 /** A failed read leaves out only its own part; the fixed pages are still worth listing. */
 async function orNone<T>(read: () => Promise<T[]>): Promise<T[]> {
   try {
@@ -28,6 +38,7 @@ function lastModifiedByPath(updates: ContentUpdate[]): Map<string, Date> {
     const current = latest.get(path);
     if (!current || date > current) latest.set(path, date);
   };
+  for (const [path, date] of Object.entries(CODE_CONTENT_UPDATED)) touch(path, new Date(date));
   for (const { kind, id, updatedAt } of updates) {
     const date = toDate(updatedAt);
     // A track has one row per language ('<id>/<lang>') plus its shared media; its page shows all of them.
