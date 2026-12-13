@@ -2,7 +2,7 @@
  * Official press kit (2026-11, supplied by the artist). Static public content: the source of truth is the
  * artist's KO/EN press kit text, not D1. Update both languages together when the kit changes.
  */
-import { CONTACT_EMAIL, INSTAGRAM_URL, SOUNDCLOUD_URL, TERMINAL_URL } from '@/constants/site';
+import { CONTACT_EMAIL, INSTAGRAM_URL, RESIDENT_ADVISOR_URL, SOUNDCLOUD_URL, TERMINAL_URL } from '@/constants/site';
 
 export type PressKitLocale = 'ko' | 'en';
 
@@ -121,6 +121,7 @@ export const PRESS_CONTACT = [
   { label: 'Web', value: 'lumo.stann.kr', url: 'https://lumo.stann.kr/' },
   { label: 'Instagram', value: '@stannlumo', url: INSTAGRAM_URL },
   { label: 'SoundCloud', value: 'soundcloud.com/stannlumo', url: SOUNDCLOUD_URL },
+  { label: 'Resident Advisor', value: 'ra.co/dj/stannlumo', url: RESIDENT_ADVISOR_URL },
   { label: 'TERMINAL', value: 'terminal.stann.kr', url: TERMINAL_URL },
 ] as const;
 

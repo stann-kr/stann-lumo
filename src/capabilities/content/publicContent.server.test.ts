@@ -123,7 +123,7 @@ describe('public server content projections', () => {
 
     expect(projection.artistInfo).toContainEqual(expect.objectContaining({ value: 'STANN LUMO' }));
     // Artist, About, Contact and Link copy now comes from code (siteContent.ts), not D1.
-    expect(projection.previews.platforms).toEqual(['Instagram', 'SoundCloud']);
+    expect(projection.previews.platforms).toEqual(['Instagram', 'SoundCloud', 'Resident Advisor']);
     expect(prepared.some((statement) => /artist_info|home_sections|link_platforms|site_config/.test(statement.sql))).toBe(false);
     expect(prepared.some((statement) => /ra_api_config|admin_password|token/i.test(statement.sql))).toBe(false);
     expect(prepared.filter((statement) => statement.sql.includes('lang = ?')).every((statement) => statement.bindings[0] === 'ko')).toBe(true);
@@ -136,7 +136,7 @@ describe('public server content projections', () => {
     const link = await getLinkProjection('ko');
     expect(contact.contactInfo).toEqual([{ label: 'Email', value: 'stannlumo@stann.kr', icon: 'ri-mail-line' }]);
     expect(contact.eventsInfo.setDurations).toHaveLength(2);
-    expect(link.linkPlatforms.map((item) => item.platform)).toEqual(['Instagram', 'SoundCloud']);
+    expect(link.linkPlatforms.map((item) => item.platform)).toEqual(['Instagram', 'SoundCloud', 'Resident Advisor']);
     expect(link.terminalInfo.url).toBe('https://terminal.stann.kr');
     expect((await getPublicShellProjection('en')).artistName).toBe('STANN LUMO');
     expect(getDB).not.toHaveBeenCalled();
@@ -330,7 +330,7 @@ describe('public server content projections', () => {
       expect(withMedia.previews.tracks[1]).toEqual({ id: 'track-1', title: 'Track 1', type: 'Original', year: '2026', platform: 'Bandcamp', link: '', duration: '0:00', recordedOn: '2026-10-31', coverImageId: 'cover-1', firstTrack: 'A' });
       expect(previews.photos[0]).toEqual({ id: 'photo-0', caption: 'Photo 0', altText: '' });
       // Only names reach the home; URLs stay on the Link page.
-      expect(previews.platforms).toEqual(['Instagram', 'SoundCloud']);
+      expect(previews.platforms).toEqual(['Instagram', 'SoundCloud', 'Resident Advisor']);
       expect(() => assertPublicPayloadSafe(previews)).not.toThrow();
     } finally { close(); }
   });
