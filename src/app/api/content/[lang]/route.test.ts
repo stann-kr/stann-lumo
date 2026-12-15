@@ -3,9 +3,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { D1Database, D1PreparedStatement, D1Result } from '@/lib/db';
 import { getDB } from '@/lib/db';
 import { assertPublicPayloadSafe } from '@/lib/security/publicPayload';
+import { privateNoStoreJson, requireAdminSession } from '@/capabilities/auth/authRoute.server';
 import { GET } from './route';
 
 vi.mock('@/lib/db', () => ({ getDB: vi.fn() }));
+vi.mock('@/capabilities/auth/authRoute.server', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/capabilities/auth/authRoute.server')>();
+  return { ...actual, requireAdminSession: vi.fn() };
+});
 
 interface RecordedStatement extends D1PreparedStatement {
   readonly testSql: string;
@@ -85,12 +90,23 @@ function request(lang: string) {
 }
 
 function expectNoStore(response: Response) {
-  expect(response.headers.get('Cache-Control')).toBe('no-store, max-age=0');
+  expect(response.headers.get('Cache-Control')).toBe('private, no-store');
 }
 
-describe('public content route credential boundary', () => {
+describe('admin content route credential boundary', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(requireAdminSession).mockResolvedValue(null);
+  });
+
+  it('answers only an admin session and reads nothing for anyone else', async () => {
+    vi.mocked(requireAdminSession).mockResolvedValue(privateNoStoreJson({ success: false }, { status: 401 }));
+
+    const response = await request('en');
+
+    expect(response.status).toBe(401);
+    expectNoStore(response);
+    expect(getDB).not.toHaveBeenCalled();
   });
 
   it.each(['en', 'ko'] as const)('returns safe %s content without querying RA config', async (lang) => {

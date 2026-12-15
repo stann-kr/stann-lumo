@@ -40,6 +40,8 @@
 .rows > li .listen > .play[data-playing='true'] { background: var(--color-primary); color: #000; }
 .rows > li .listen > .play[data-playing='true'] svg { color: #000; }
 .listen > :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* A playing key is white, so its ring turns black. */
+.rows > li .listen > .play[data-playing='true']:focus-visible { outline-color: #000; }
 .tracklist { grid-area: list; margin: 0 20px 16px 0; background: var(--v5-inset); }
 .tracklist summary { display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: var(--v5-muted-2); cursor: pointer; list-style: none; }
 .tracklist summary::-webkit-details-marker { display: none; }

@@ -4,6 +4,7 @@ import { fetchTracks, replaceTracksFromBase, TrackInputError } from '@/capabilit
 import { deleteMediaObjects } from '@/capabilities/media/mediaLifecycle.server';
 import { requireAdminSession } from '@/capabilities/auth/authRoute.server';
 import { getDB, getR2 } from '@/lib/db';
+import { isSavableLink } from '@/lib/security/safeUrl';
 
 export async function GET(request: NextRequest) {
   const authError = await requireAdminSession(request);
@@ -59,6 +60,12 @@ export async function PUT(request: NextRequest) {
     if (!Array.isArray(body.items)) {
       return NextResponse.json(
         { success: false, error: { code: 'BAD_REQUEST', message: 'items must be an array' } },
+        { status: 400 },
+      );
+    }
+    if (body.items.some((item) => !item || typeof item !== 'object' || !isSavableLink((item as { link?: unknown }).link))) {
+      return NextResponse.json(
+        { success: false, error: { code: 'BAD_REQUEST', message: 'track links must be http(s) addresses' } },
         { status: 400 },
       );
     }
