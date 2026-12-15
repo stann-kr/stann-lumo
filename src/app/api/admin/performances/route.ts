@@ -6,6 +6,7 @@ import {
 } from '@/capabilities/events/eventsRepository.server';
 import { privateNoStoreJson, requireAdminSession } from '@/capabilities/auth/authRoute.server';
 import { getDB } from '@/lib/db';
+import { isSavableLink } from '@/lib/security/safeUrl';
 
 export async function GET(request: NextRequest) {
   const authError = await requireAdminSession(request);
@@ -109,6 +110,8 @@ function arePerformancesValid(items: unknown[]): items is Performance[] {
       || ids.has(performance.id)
       || optionalStringKeys.some((key) => performance[key] !== undefined && typeof performance[key] !== 'string')
       || optionalBooleanKeys.some((key) => performance[key] !== undefined && typeof performance[key] !== 'boolean')
+      || !isSavableLink(performance.raEventLink)
+      || !isSavableLink(performance.raVenueLink)
     ) return false;
 
     if (typeof performance.raEventId === 'string' && performance.raEventId !== '') {

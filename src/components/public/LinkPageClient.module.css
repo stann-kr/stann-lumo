@@ -17,7 +17,8 @@
   background: var(--v5-red); color: #000; font-weight: 700; font-size: 1.25rem; letter-spacing: .04em; text-transform: uppercase;
 }
 .cta:hover { background: var(--v5-red-hover); }
-.cta:focus-visible { outline-offset: -2px; }
+/* The global ring is the accent red, the CTA's own colour, so its focus is drawn in black inside a red margin. */
+.cta:focus-visible { outline-color: #000; outline-offset: -4px; }
 @media (max-width: 699px) {
   .row { grid-template-columns: minmax(0, 1fr) 64px; }
   .name { padding: 16px; }

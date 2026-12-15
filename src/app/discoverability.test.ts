@@ -12,7 +12,7 @@ describe('robots.txt', () => {
 
   it('keeps the CMS and JSON APIs out of search but lets media and pages in', async () => {
     await expect(robots()).resolves.toEqual({
-      rules: { userAgent: '*', allow: ['/', '/api/media/'], disallow: ['/admin', '/api/'] },
+      rules: { userAgent: '*', allow: ['/', '/api/media/', '/api/track-art/'], disallow: ['/admin', '/api/'] },
       sitemap: 'https://lumo.stann.kr/sitemap.xml',
     });
   });

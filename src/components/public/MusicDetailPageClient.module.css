@@ -16,6 +16,8 @@
 .play { min-height: 72px; justify-content: flex-start; gap: 14px; padding: 0 20px; font-size: 1rem; }
 .play[data-playing='true'] { background: var(--color-primary); color: #000; }
 .play:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* A playing key is white, so its ring turns black. */
+.play[data-playing='true']:focus-visible { outline-color: #000; }
 .outbound { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 20px 16px; }
 /* Without a play key (no embeddable player) the outbound keys take the whole row. */
 .actions > :only-child { grid-column: 1 / -1; }

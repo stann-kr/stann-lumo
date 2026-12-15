@@ -61,6 +61,8 @@ describe('performances route', () => {
     [{ items: [performance] }, 'revision must be a non-negative integer'],
     [{ items: [{ ...performance }, { ...performance }] as unknown[], revision: 4 }, 'items contain an invalid performance'],
     [{ items: [{ ...performance, raEventId: 42 }], revision: 4 }, 'items contain an invalid performance'],
+    [{ items: [{ ...performance, raEventLink: 'javascript:alert(1)' }], revision: 4 }, 'items contain an invalid performance'],
+    [{ items: [{ ...performance, raVenueLink: 'data:text/html,x' }], revision: 4 }, 'items contain an invalid performance'],
     [{ items: [{ ...performance, raEventId: '42' }, { ...performance, id: 'event-2', raEventId: '42' }] as unknown[], revision: 4 }, 'items contain an invalid performance'],
   ])('rejects malformed replacement input', async (body, message) => {
     const response = await PUT(request('PUT', body));

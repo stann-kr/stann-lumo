@@ -275,6 +275,20 @@ describe('public server content projections', () => {
     } finally { close(); }
   });
 
+  it('tells the event detail whether RA sells tickets, so its Tickets key can show', async () => {
+    const { db, sqlite, close } = createSqliteD1();
+    vi.mocked(getDB).mockReturnValue(db);
+    try {
+      sqlite.exec(`
+        INSERT INTO performances (id, date, venue, title, ra_event_link, ra_has_tickets) VALUES
+          ('sold', '2999-01-01', 'Faust', 'On sale', 'https://ra.co/events/1', '1'),
+          ('door', '2999-01-02', 'Faust', 'Door only', 'https://ra.co/events/2', '0');
+      `);
+      expect((await getEventDetail('sold'))?.event.raHasTickets).toBe(true);
+      expect((await getEventDetail('door'))?.event.raHasTickets).toBe(false);
+    } finally { close(); }
+  });
+
   it('carries the RA country so an area-wide ("All") RA event keeps a visible place', async () => {
     const { db, sqlite, close } = createSqliteD1();
     vi.mocked(getDB).mockReturnValue(db);

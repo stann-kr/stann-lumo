@@ -63,6 +63,8 @@ interface PerformanceRow {
   poster_image_id: string | null;
   status: string;
   ra_country_name?: string | null;
+  /** Read only by the detail query (SELECT *); list queries leave it out. */
+  ra_has_tickets?: number | string | null;
 }
 
 interface GalleryPhotoRow {
@@ -136,6 +138,8 @@ function mapPerformances(rowsToMap: PerformanceRow[]): Performance[] {
     ...(row.poster_image_id !== null && { posterImageId: row.poster_image_id }),
     // RA files area-wide results under location "All"; the country is what performanceLocation() shows instead.
     ...(row.ra_country_name != null && { raCountryName: row.ra_country_name }),
+    // The detail page's Tickets key and its MusicEvent offer depend on it, as the home card does.
+    ...(row.ra_has_tickets != null && { raHasTickets: Number(row.ra_has_tickets) === 1 }),
     status: row.status as Performance['status'],
   }));
 }
