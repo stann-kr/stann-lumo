@@ -7,6 +7,7 @@ import type { RAEventXML } from './raApi.types';
 import { fetchRaEventsXmlFromSource } from './raEventsSource';
 import { RA_SYNC_ANCHOR, RA_SYNC_INTERVAL_MS } from './raSync';
 import { readRaSyncState } from './raSyncState';
+import { isWebUrl } from '@/lib/security/safeUrl';
 
 const FIELD_BY_XML_NAME: Readonly<Record<string, keyof RAEventXML>> = {
   id: 'id',
@@ -133,7 +134,7 @@ function convertRaEvent(event: RAEventXML): Performance {
       : {}),
     ...(time ? { time } : {}),
     ...(event.lineup ? { lineup: cleanRaLineup(event.lineup) } : {}),
-    ...(event.eventlink ? { raEventLink: event.eventlink } : {}),
+    ...(event.eventlink && isWebUrl(event.eventlink) ? { raEventLink: event.eventlink } : {}),
     raEventId: event.id,
     status: 'Announced',
     ...(event.venueid ? { raVenueId: event.venueid } : {}),
@@ -143,7 +144,7 @@ function convertRaEvent(event: RAEventXML): Performance {
     ...(event.address ? { raAddress: event.address } : {}),
     ...(event.cost ? { raCost: event.cost } : {}),
     ...(event.promoter ? { raPromoter: event.promoter } : {}),
-    ...(event.venuelink ? { raVenueLink: event.venuelink } : {}),
+    ...(event.venuelink && isWebUrl(event.venuelink) ? { raVenueLink: event.venuelink } : {}),
     raHasTickets: event.hastickets === '1',
     raHasBarcode: event.hasbarcode === '1',
     ...(event.promoterId ? { raPromoterId: event.promoterId } : {}),
