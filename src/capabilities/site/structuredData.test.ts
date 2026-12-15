@@ -26,7 +26,7 @@ describe('structured data', () => {
   });
 
   it('describes an event with its day, place, poster and ticket link', () => {
-    expect(eventJsonLd(event, '/api/media/p?v=2')).toMatchObject({
+    expect(eventJsonLd(event, '/api/media/p?v=2', '2026-11-01')).toMatchObject({
       '@type': 'MusicEvent', name: 'TERMINAL [03]', url: 'https://lumo.stann.kr/events/ra-1', startDate: '2026-11-28',
       eventStatus: 'https://schema.org/EventScheduled',
       location: { '@type': 'Place', name: 'Faust', address: { addressLocality: 'Seoul', addressCountry: 'South Korea' } },
@@ -34,6 +34,11 @@ describe('structured data', () => {
       image: 'https://lumo.stann.kr/api/media/p?v=2',
       offers: { url: 'https://ra.co/events/1' },
     });
+  });
+
+  it('offers no tickets for a night that has passed', () => {
+    expect(eventJsonLd(event, undefined, '2026-11-29')).not.toHaveProperty('offers');
+    expect(eventJsonLd(event, undefined, '2026-11-28')).toHaveProperty('offers');
   });
 
   it('marks a cancelled event and offers no tickets for it', () => {
