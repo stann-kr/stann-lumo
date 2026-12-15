@@ -1,5 +1,5 @@
 import type { Performance } from '@/capabilities/events/events';
-import { performanceDate, performanceLocation } from '@/capabilities/events/events';
+import { performanceDate, performanceLocation, performanceToday } from '@/capabilities/events/events';
 import { INSTAGRAM_URL, RESIDENT_ADVISOR_URL, SITE_NAME, SOUNDCLOUD_URL } from '@/constants/site';
 import { SITE_URL } from '@/capabilities/site/publicMetadata';
 
@@ -55,8 +55,10 @@ const EVENT_STATUS: Record<Performance['status'], string> = {
   Cancelled: 'https://schema.org/EventCancelled',
 };
 
-export function eventJsonLd(event: Performance, posterUrl?: string): JsonLd {
+export function eventJsonLd(event: Performance, posterUrl?: string, today = performanceToday()): JsonLd {
   const locality = performanceLocation(event);
+  // Like the page's Tickets key: a past night is no longer on sale.
+  const onSale = Boolean(event.raEventLink && event.raHasTickets && event.status !== 'Cancelled' && performanceDate(event.date) >= today);
   return {
     '@context': 'https://schema.org',
     '@type': 'MusicEvent',
@@ -77,7 +79,7 @@ export function eventJsonLd(event: Performance, posterUrl?: string): JsonLd {
     },
     performer: artist(),
     ...(posterUrl && { image: absolute(posterUrl) }),
-    ...(event.raEventLink && event.raHasTickets && event.status !== 'Cancelled' && {
+    ...(onSale && {
       offers: { '@type': 'Offer', url: event.raEventLink, availability: 'https://schema.org/InStock' },
     }),
   };
